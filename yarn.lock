@@ -3894,6 +3894,7 @@ __metadata:
     "@medusajs/order": 2.19.0
     "@medusajs/payment": 2.19.0
     "@medusajs/payment-stripe": 2.19.0
+    "@medusajs/pickup": 2.19.0
     "@medusajs/pricing": 2.19.0
     "@medusajs/product": 2.19.0
     "@medusajs/promotion": 2.19.0
@@ -4034,6 +4035,17 @@ __metadata:
     "@medusajs/framework": 2.19.0
     "@medusajs/test-utils": 2.19.0
     stripe: 19.1.0
+  peerDependencies:
+    "@medusajs/framework": 2.19.0
+  languageName: unknown
+  linkType: soft
+
+"@medusajs/pickup@2.19.0, @medusajs/pickup@workspace:packages/modules/pickup":
+  version: 0.0.0-use.local
+  resolution: "@medusajs/pickup@workspace:packages/modules/pickup"
+  dependencies:
+    "@medusajs/framework": 2.19.0
+    "@medusajs/test-utils": 2.19.0
   peerDependencies:
     "@medusajs/framework": 2.19.0
   languageName: unknown

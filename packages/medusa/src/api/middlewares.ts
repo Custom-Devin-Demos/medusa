@@ -19,6 +19,8 @@ import { adminOrderEditRoutesMiddlewares } from "./admin/order-edits/middlewares
 import { adminOrderRoutesMiddlewares } from "./admin/orders/middlewares"
 import { adminPaymentCollectionsMiddlewares } from "./admin/payment-collections/middlewares"
 import { adminPaymentRoutesMiddlewares } from "./admin/payments/middlewares"
+import { adminPickupScheduleRoutesMiddlewares } from "./admin/pickup-schedules/middlewares"
+import { adminPickupSlotRoutesMiddlewares } from "./admin/pickup-slots/middlewares"
 import { adminPriceListsRoutesMiddlewares } from "./admin/price-lists/middlewares"
 import { adminPricePreferencesRoutesMiddlewares } from "./admin/price-preferences/middlewares"
 import { adminProductCategoryRoutesMiddlewares } from "./admin/product-categories/middlewares"
@@ -62,6 +64,7 @@ import { storeRoutesMiddlewares } from "./store/middlewares"
 import { storeOrderRoutesMiddlewares } from "./store/orders/middlewares"
 import { storePaymentCollectionsMiddlewares } from "./store/payment-collections/middlewares"
 import { storePaymentProvidersMiddlewares } from "./store/payment-providers/middlewares"
+import { storePickupSlotRoutesMiddlewares } from "./store/pickup-slots/middlewares"
 import { storeProductCategoryRoutesMiddlewares } from "./store/product-categories/middlewares"
 import { storeProductOptionRoutesMiddlewares } from "./store/product-options/middlewares"
 import { storeProductTagRoutesMiddlewares } from "./store/product-tags/middlewares"
@@ -130,6 +133,9 @@ export default defineMiddlewares([
   ...adminDraftOrderRoutesMiddlewares,
   ...adminSalesChannelRoutesMiddlewares,
   ...adminStockLocationRoutesMiddlewares,
+  ...adminPickupScheduleRoutesMiddlewares,
+  ...adminPickupSlotRoutesMiddlewares,
+  ...storePickupSlotRoutesMiddlewares,
   ...adminShippingOptionTypeRoutesMiddlewares,
   ...adminProductTypeRoutesMiddlewares,
   ...adminProductTagRoutesMiddlewares,

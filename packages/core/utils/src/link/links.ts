@@ -140,4 +140,16 @@ export const LINKS = {
     Modules.RBAC,
     "rbac_role_id"
   ),
+  CartPickupReservation: composeLinkName(
+    Modules.CART,
+    "cart_id",
+    Modules.PICKUP,
+    "pickup_reservation_id"
+  ),
+  OrderPickupReservation: composeLinkName(
+    Modules.ORDER,
+    "order_id",
+    Modules.PICKUP,
+    "pickup_reservation_id"
+  ),
 }

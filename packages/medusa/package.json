@@ -96,6 +96,7 @@
     "@medusajs/order": "2.19.0",
     "@medusajs/payment": "2.19.0",
     "@medusajs/payment-stripe": "2.19.0",
+    "@medusajs/pickup": "2.19.0",
     "@medusajs/pricing": "2.19.0",
     "@medusajs/product": "2.19.0",
     "@medusajs/promotion": "2.19.0",

@@ -15,6 +15,7 @@ import {
   StoreCalculateCartTaxes,
   StoreCreateCart,
   StoreGetCartsCart,
+  StoreHoldCartPickupSlot,
   StoreRemoveCartPromotions,
   StoreUpdateCart,
   StoreUpdateCartCustomer,
@@ -121,6 +122,11 @@ export const storeCartRoutesMiddlewares: MiddlewareRoute[] = [
         QueryConfig.retrieveTransformQueryConfig
       ),
     ],
+  },
+  {
+    method: ["POST"],
+    matcher: "/store/carts/:id/pickup-slot",
+    middlewares: [validateAndTransformBody(StoreHoldCartPickupSlot)],
   },
   {
     method: ["POST"],

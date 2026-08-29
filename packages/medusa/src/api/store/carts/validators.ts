@@ -85,6 +85,14 @@ export const StoreUpdateCartLineItem = z.object({
   metadata: z.record(z.string(), z.unknown()).nullish(),
 })
 
+export type StoreHoldCartPickupSlotType = z.infer<
+  typeof StoreHoldCartPickupSlot
+>
+export const StoreHoldCartPickupSlot = z.object({
+  slot_id: z.string(),
+  hold_ttl_seconds: z.number().int().positive().optional(),
+})
+
 export type StoreAddCartShippingMethodsType = z.infer<
   typeof StoreAddCartShippingMethods
 >

@@ -37,16 +37,20 @@ import {
   cartFieldsForPricingContext,
   productVariantsFields,
 } from "../utils/fields"
+import { getCartPickupLocationIds } from "../utils/pickup-location"
 import { requiredVariantFieldsForInventoryConfirmation } from "../utils/prepare-confirm-inventory-input"
 import { pricingContextResult } from "../utils/schemas"
 import { confirmVariantInventoryWorkflow } from "./confirm-variant-inventory"
 import { refreshCartItemsWorkflow } from "./refresh-cart-items"
 
-const cartFields = cartFieldsForPricingContext.concat(["items.*"])
+const cartFields = cartFieldsForPricingContext.concat([
+  "items.*",
+  "pickup_location.id",
+])
 const variantFields = deduplicate(
   productVariantsFields.concat([
     "calculated_price.*",
-    ...requiredVariantFieldsForInventoryConfirmation
+    ...requiredVariantFieldsForInventoryConfirmation,
   ])
 )
 
@@ -334,9 +338,14 @@ export const updateLineItemInCartWorkflow = createWorkflow(
         ]
       })
 
+      const pickupLocationIds = transform({ cart }, ({ cart }) =>
+        getCartPickupLocationIds(cart)
+      )
+
       confirmVariantInventoryWorkflow.runAsStep({
         input: {
           sales_channel_id: pricingContext.sales_channel_id,
+          location_ids: pickupLocationIds,
           variants,
           items,
         },

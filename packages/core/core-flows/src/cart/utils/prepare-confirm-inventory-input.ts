@@ -93,6 +93,7 @@ interface ConfirmInventoryItem {
  *
  * @throws {MedusaError} INVALID_DATA if any cart item is for a variant that has no inventory items.
  * @throws {MedusaError} INVALID_DATA if any cart item is for a variant with no stock locations in the input.sales_channel_id. An exception is made for variants with allow_backorder set to true.
+ * @throws {MedusaError} INVALID_DATA if input.location_ids is set and any cart item is for a variant that isn't stocked in those locations. An exception is made for variants with allow_backorder set to true.
  *
  * @returns {ConfirmInventoryPreparationInput}
  * A list of inventory items to confirm. Only inventory items for variants with managed inventory are included.
@@ -105,9 +106,15 @@ export const prepareConfirmInventoryInput = (data: {
   const allVariants = new Map<string, any>()
   const mapLocationAvailability = new Map<string, Map<string, BigNumberInput>>()
   const variantsWithLocationForChannel = new Set<string>()
+  const variantsWithRestrictedLocation = new Set<string>()
   let hasManagedInventory = false
 
   const salesChannelId = data.input.sales_channel_id
+
+  // When set, availability is confirmed in these locations only, regardless of
+  // the locations the sales channel is associated with.
+  const restrictedLocationIds = new Set(data.input.location_ids ?? [])
+  const hasLocationRestriction = restrictedLocationIds.size > 0
 
   // Variants for which an item explicitly opts into backorder, overriding the
   // variant's own `allow_backorder` setting (e.g. an admin adding an
@@ -170,7 +177,19 @@ export const prepareConfirmInventoryInput = (data: {
         )
       }
 
-      if (stock_locations && sales_channels?.id === salesChannelId) {
+      if (
+        location_levels &&
+        restrictedLocationIds.has(location_levels.location_id)
+      ) {
+        variantsWithRestrictedLocation.add(variants.id)
+        stockLocationIds.add(location_levels.location_id)
+      }
+
+      if (
+        !hasLocationRestriction &&
+        stock_locations &&
+        sales_channels?.id === salesChannelId
+      ) {
         stockLocationIds.add(stock_locations.id)
       }
 
@@ -205,7 +224,23 @@ export const prepareConfirmInventoryInput = (data: {
     return { items: [] }
   }
 
-  if (salesChannelId) {
+  if (hasLocationRestriction) {
+    const locationIds = Array.from(restrictedLocationIds).join(", ")
+
+    for (const variant of allVariants.values()) {
+      if (
+        variant.manage_inventory &&
+        !variantsWithRestrictedLocation.has(variant.id) &&
+        !variant.allow_backorder &&
+        !itemBackorderVariantIds.has(variant.id)
+      ) {
+        throw new MedusaError(
+          MedusaError.Types.INVALID_DATA,
+          `Variant ${variant.id} is not stocked in the following stock locations: ${locationIds}.`
+        )
+      }
+    }
+  } else if (salesChannelId) {
     for (const variant of allVariants.values()) {
       if (
         variant.manage_inventory &&

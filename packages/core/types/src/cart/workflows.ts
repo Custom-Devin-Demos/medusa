@@ -481,6 +481,13 @@ export interface ConfirmVariantInventoryWorkflowInputDTO {
    */
   sales_channel_id: string
   /**
+   * The IDs of the stock locations to restrict the inventory confirmation to,
+   * such as the pickup location a cart is assigned to. When provided, the
+   * availability is confirmed, and the quantity is later reserved, in these
+   * locations only instead of the locations associated with the sales channel.
+   */
+  location_ids?: string[]
+  /**
    * The variants to confirm they have sufficient in-stock quantity.
    */
   variants: {

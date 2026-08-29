@@ -32,6 +32,12 @@ export const LINKS = {
     Modules.PAYMENT,
     "payment_provider_id"
   ),
+  CartPickupLocation: composeLinkName(
+    Modules.CART,
+    "cart_id",
+    Modules.STOCK_LOCATION,
+    "stock_location_id"
+  ),
   CartPromotion: composeLinkName(
     Modules.CART,
     "cart_id",

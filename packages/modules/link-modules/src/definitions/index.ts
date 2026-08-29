@@ -1,4 +1,5 @@
 export * from "./cart-payment-collection"
+export * from "./cart-pickup-location"
 export * from "./cart-promotion"
 export * from "./customer-account-holder"
 export * from "./fulfillment-provider-location"

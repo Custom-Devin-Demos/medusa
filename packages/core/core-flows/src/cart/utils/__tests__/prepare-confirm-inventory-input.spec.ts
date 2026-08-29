@@ -791,4 +791,110 @@ describe("prepareConfirmInventoryInput", () => {
 
     expect(() => prepareConfirmInventoryInput({ input })).toThrow(MedusaError)
   })
+
+  describe("with a location restriction", () => {
+    const inputWithTwoLocations = (locationIds?: string[]) => ({
+      sales_channel_id: "sc_1",
+      location_ids: locationIds,
+      variants: [
+        {
+          id: "pv_1",
+          manage_inventory: true,
+          inventory_items: [
+            {
+              inventory_item_id: "ii_1",
+              variant_id: "pv_1",
+              required_quantity: 1,
+              inventory: [
+                {
+                  location_levels: {
+                    stocked_quantity: 10,
+                    reserved_quantity: 0,
+                    location_id: "sl_1",
+                    stock_locations: [
+                      {
+                        id: "sl_1",
+                        sales_channels: [{ id: "sc_1" }],
+                      },
+                    ],
+                  },
+                },
+                {
+                  location_levels: {
+                    stocked_quantity: 4,
+                    reserved_quantity: 1,
+                    location_id: "sl_2",
+                    stock_locations: [
+                      {
+                        id: "sl_2",
+                        sales_channels: [{ id: "sc_1" }],
+                      },
+                    ],
+                  },
+                },
+              ],
+            },
+          ],
+        },
+      ],
+      items: [
+        {
+          variant_id: "pv_1",
+          quantity: 2,
+          id: "item_1",
+        },
+      ],
+    })
+
+    it("should only confirm the restricted locations", () => {
+      const result = prepareConfirmInventoryInput({
+        input: inputWithTwoLocations(["sl_2"]),
+      })
+
+      expect(result).toEqual({
+        items: [
+          {
+            id: "item_1",
+            inventory_item_id: "ii_1",
+            required_quantity: 1,
+            quantity: 2,
+            allow_backorder: false,
+            location_ids: ["sl_2"],
+          },
+        ],
+      })
+    })
+
+    it("should use the sales channel locations when no restriction is set", () => {
+      const result = prepareConfirmInventoryInput({
+        input: inputWithTwoLocations(),
+      })
+
+      expect(result.items[0].location_ids).toEqual(["sl_1", "sl_2"])
+    })
+
+    it("should throw when the variant isn't stocked in the restricted locations", () => {
+      expect(() =>
+        prepareConfirmInventoryInput({
+          input: inputWithTwoLocations(["sl_3"]),
+        })
+      ).toThrow(
+        "Variant pv_1 is not stocked in the following stock locations: sl_3."
+      )
+    })
+
+    it("should not throw for variants that allow backorders", () => {
+      const input = inputWithTwoLocations(["sl_3"])
+      input.variants[0]["allow_backorder"] = true
+
+      const result = prepareConfirmInventoryInput({ input })
+
+      expect(result.items[0]).toEqual(
+        expect.objectContaining({
+          allow_backorder: true,
+          location_ids: [],
+        })
+      )
+    })
+  })
 })

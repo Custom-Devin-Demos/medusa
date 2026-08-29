@@ -105,3 +105,12 @@ export type StoreUpdateCartCustomerType = z.infer<
   typeof StoreUpdateCartCustomer
 >
 export const StoreUpdateCartCustomer = z.object({}).strict()
+
+export type StoreSetCartPickupLocationType = z.infer<
+  typeof StoreSetCartPickupLocation
+>
+export const StoreSetCartPickupLocation = z
+  .object({
+    location_id: z.string(),
+  })
+  .strict()

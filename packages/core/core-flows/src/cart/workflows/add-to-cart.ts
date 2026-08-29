@@ -39,12 +39,13 @@ import {
   PrepareLineItemDataInput,
   PrepareVariantLineItemInput,
 } from "../utils/prepare-line-item-data"
+import { getCartPickupLocationIds } from "../utils/pickup-location"
 import { pricingContextResult } from "../utils/schemas"
 import { confirmVariantInventoryWorkflow } from "./confirm-variant-inventory"
 import { getVariantsAndItemsWithPrices } from "./get-variants-and-items-with-prices"
 import { refreshCartItemsWorkflow } from "./refresh-cart-items"
 
-const cartFields = ["completed_at", "locale"].concat(
+const cartFields = ["completed_at", "locale", "pickup_location.id"].concat(
   cartFieldsForPricingContext
 )
 
@@ -316,9 +317,14 @@ export const addToCartWorkflow = createWorkflow(
       }
     )
 
+    const pickupLocationIds = transform({ cart }, ({ cart }) =>
+      getCartPickupLocationIds(cart)
+    )
+
     confirmVariantInventoryWorkflow.runAsStep({
       input: {
         sales_channel_id: cart.sales_channel_id,
+        location_ids: pickupLocationIds,
         variants:
           variants as unknown as ConfirmVariantInventoryWorkflowInputDTO["variants"],
         items: input.items,

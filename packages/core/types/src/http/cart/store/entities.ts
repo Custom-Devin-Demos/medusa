@@ -42,6 +42,24 @@ export interface StoreCart extends Omit<BaseCart, "items"> {
    * The promotions applied to the cart.
    */
   promotions: StoreCartPromotion[]
+  /**
+   * The pickup location the cart is fulfilled from, if any.
+   */
+  pickup_location?: StoreCartPickupLocation | null
+}
+export interface StoreCartPickupLocation {
+  /**
+   * The stock location's ID.
+   */
+  id: string
+  /**
+   * The stock location's name.
+   */
+  name?: string
+  /**
+   * The stock location's metadata, holding the `pickup_enabled` and `prep_time_minutes` keys.
+   */
+  metadata?: Record<string, unknown> | null
 }
 export interface StoreCartLineItem
   extends Omit<BaseCartLineItem, "product" | "variant" | "cart"> {

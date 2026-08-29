@@ -60,6 +60,63 @@ export async function getVariantAvailability(
   }, {})
 }
 
+/**
+ * The computed inventory availability of variants, per stock location.
+ */
+export type VariantAvailabilityPerLocationResult = {
+  [location_id: string]: {
+    [variant_id: string]: {
+      /**
+       * The available inventory quantity of the variant in the location.
+       */
+      available_quantity: number | null
+    }
+  }
+}
+
+type VariantAvailabilityPerLocationData = {
+  variant_ids: string[]
+  location_ids: string[]
+}
+
+/**
+ * Computes the variant availability for a list of variants in each of the given
+ * stock locations, considering only the inventory levels of that location.
+ *
+ * The availability of a variant in a location is the minimum, across the
+ * variant's inventory items, of the location's available quantity divided by the
+ * quantity required for the variant.
+ *
+ * @param query - The Query function
+ * @param data - An object containing the variant ids and the location ids to compute the availability for
+ * @returns an object containing the availability of each variant, keyed by location id
+ */
+export async function getVariantAvailabilityPerLocation(
+  query: Omit<RemoteQueryFunction, symbol>,
+  data: VariantAvailabilityPerLocationData
+): Promise<VariantAvailabilityPerLocationResult> {
+  const { variantInventoriesMap } = await getDataForComputation(query, {
+    variant_ids: data.variant_ids,
+  })
+
+  return data.location_ids.reduce((acc, locationId) => {
+    acc[locationId] = data.variant_ids.reduce((variantsAcc, variantId) => {
+      const variantInventoryItems = variantInventoriesMap.get(variantId) || []
+
+      variantsAcc[variantId] = {
+        available_quantity: computeVariantAvailability(
+          variantInventoryItems,
+          new Set([locationId])
+        ),
+      }
+
+      return variantsAcc
+    }, {})
+
+    return acc
+  }, {})
+}
+
 type TotalVariantAvailabilityData = {
   variant_ids: string[]
 }

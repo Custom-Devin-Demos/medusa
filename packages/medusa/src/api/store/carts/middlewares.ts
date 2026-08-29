@@ -16,6 +16,7 @@ import {
   StoreCreateCart,
   StoreGetCartsCart,
   StoreRemoveCartPromotions,
+  StoreSetCartPickupLocation,
   StoreUpdateCart,
   StoreUpdateCartCustomer,
   StoreUpdateCartLineItem,
@@ -62,6 +63,17 @@ export const storeCartRoutesMiddlewares: MiddlewareRoute[] = [
     middlewares: [
       authenticate("customer", ["session", "bearer"]),
       validateAndTransformBody(StoreUpdateCartCustomer),
+      validateAndTransformQuery(
+        StoreGetCartsCart,
+        QueryConfig.retrieveTransformQueryConfig
+      ),
+    ],
+  },
+  {
+    method: ["POST"],
+    matcher: "/store/carts/:id/pickup-location",
+    middlewares: [
+      validateAndTransformBody(StoreSetCartPickupLocation),
       validateAndTransformQuery(
         StoreGetCartsCart,
         QueryConfig.retrieveTransformQueryConfig

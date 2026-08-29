@@ -15,6 +15,7 @@ import {
   IIndexService,
   IInventoryService,
   ILockingModule,
+  ILoyaltyModuleService,
   INotificationModuleService,
   IOrderModuleService,
   IPaymentModuleService,
@@ -80,6 +81,7 @@ declare module "@medusajs/types" {
     [Modules.FILE]: IFileModuleService
     [Modules.NOTIFICATION]: INotificationModuleService
     [Modules.LOCKING]: ILockingModule
+    [Modules.LOYALTY]: ILoyaltyModuleService
     [Modules.SETTINGS]: ISettingsModuleService
     [Modules.CACHING]: ICachingModuleService
     [Modules.INDEX]: IIndexService

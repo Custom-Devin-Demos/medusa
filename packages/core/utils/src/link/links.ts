@@ -128,6 +128,18 @@ export const LINKS = {
     Modules.PAYMENT,
     "account_holder_id"
   ),
+  CustomerLoyaltyAccount: composeLinkName(
+    Modules.CUSTOMER,
+    "customer_id",
+    Modules.LOYALTY,
+    "loyalty_account_id"
+  ),
+  OrderLoyaltyTransaction: composeLinkName(
+    Modules.ORDER,
+    "order_id",
+    Modules.LOYALTY,
+    "loyalty_transaction_id"
+  ),
   UserRbacRole: composeLinkName(
     Modules.USER,
     "user_id",

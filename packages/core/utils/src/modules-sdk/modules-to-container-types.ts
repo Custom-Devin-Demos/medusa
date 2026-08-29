@@ -37,6 +37,7 @@ const SERVICES_INTERFACES = {
   [Modules.FILE]: "IFileModuleService",
   [Modules.NOTIFICATION]: "INotificationModuleService",
   [Modules.LOCKING]: "ILockingModule",
+  [Modules.LOYALTY]: "ILoyaltyModuleService",
   [Modules.SETTINGS]: "ISettingsModuleService",
   [Modules.CACHING]: "ICachingModuleService",
   [Modules.TRANSLATION]: "ITranslationModuleService",
